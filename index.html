@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tofepo Loja</title>
+    <link rel="icon" type="image/png" href="assets/images/tofepo_loja_w_back.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0f12;
+            --panel-color: #16191e;
+            --accent-green: #4ade80;
+            --accent-cyan: #22d3ee;
+            --accent-purple: #a855f7;
+            --border-metal: #2d3748;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #e2e8f0;
+            font-family: 'Space Grotesk', sans-serif;
+            background-image: radial-gradient(circle at 2px 2px, #1e293b 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .pixel-font {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Overlay CRT sutil */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            z-index: 9999;
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* UI: Cards com cantos chanfrados (Cyberpunk Style) */
+        .lab-card {
+            background: var(--panel-color);
+            border: 1px solid var(--border-metal);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .lab-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(34, 211, 238, 0.1);
+        }
+
+        /* Moldura da Foto */
+        .profile-frame {
+            background: var(--panel-color);
+            border: 2px solid var(--accent-cyan);
+            padding: 4px;
+            clip-path: polygon(15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%);
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+            animation: profile-pulse 4s infinite;
+        }
+
+        @keyframes profile-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+                border-color: var(--accent-cyan);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(34, 211, 238, 0.6);
+                border-color: #fff;
+            }
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%, 0% 15%);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Estilização dos Badges */
+        .badge-partner {
+            background: #1e1b4b;
+            color: #818cf8;
+            border: 1px solid #312e81;
+        }
+
+        .badge-original {
+            background: #2e1065;
+            color: #d8b4fe;
+            border: 1px solid #581c87;
+        }
+
+        .sidebar-item {
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 2px solid transparent;
+            padding-left: 4px;
+        }
+
+        .sidebar-item:hover {
+            color: var(--accent-cyan);
+            border-left: 2px solid var(--accent-cyan);
+            padding-left: 8px;
+        }
+
+        /* Botão principal customizado */
+        .btn-action {
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <header class="bg-black/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-12xl mx-auto px-4 md:px-8 py-6">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="flex items-center gap-6 w-full md:w-auto">
+                    <button onclick="renderCatalog()" class="flex-shrink-0 w-24 h-24 profile-frame">
+                        <img src="assets/images/tofepo_loja.png" alt="Tofepo" class="profile-photo" />
+                    </button>
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight uppercase">Tofepo <span
+                                class="text-cyan-400">Loja</span></h1>
+                        <div class="pixel-font text-xs text-slate-500 flex items-center gap-2 mt-1 uppercase">
+                            <span class="status-dot"></span>
+                            System Status: <span class="text-green-400">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="flex gap-4">
+                            <a href="https://wa.me/5511943264263" target="_blank"
+                                class="text-slate-500 hover:text-green-500 transition-colors"><svg class="w-5 h-5"
+                                    fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg></a>
+                            <a href="mailto:tofepo@outlook.com.br"
+                                class="text-slate-500 hover:text-white transition-colors"><svg class="w-5 h-5"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg></a>
+                        </div>
+                        <button onclick="showCart()"
+                            class="bg-purple-600/10 border border-purple-500/50 px-4 py-2 text-xs font-bold hover:bg-purple-600 transition-all uppercase pixel-font">
+                            LISTA_DESEJO [<span id="cart-count">0</span>]
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-400 italic leading-relaxed border-l-2 border-slate-700 pl-4">
+                        As melhores soluções digitais e físicas para otimizar seu dia a dia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex mx-auto min-h-screen">
+        <aside id="sidebar" class="w-64 p-8 border-r border-slate-900 hidden md:block">
+            <h2 class="text-[10px] font-bold text-slate-500 mb-6 uppercase tracking-[0.2em]">Categorias</h2>
+            <div class="space-y-6 text-xs">
+                <div>
+                    <p class="text-slate-600 mb-3 text-[9px] uppercase tracking-widest">Geral</p>
+                    <button onclick="filterBy('all')" class="sidebar-item block mb-2">Ver Tudo</button>
+                </div>
+                <div>
+                    <p class="text-slate-600 mb-3 text-[9px] uppercase tracking-widest">Digitais</p>
+                    <button onclick="filterBy('digital')" class="sidebar-item block mb-2">Prod. Digitais</button>
+                    <div class="pl-3 border-l border-slate-800 space-y-2 mt-2">
+                        <button onclick="filterBy('tofepo')" class="sidebar-item block text-slate-400">Tofepo</button>
+                        <button onclick="filterBy('jogos')" class="sidebar-item block text-slate-400">Jogos</button>
+                        <button onclick="filterBy('parceiro')"
+                            class="sidebar-item block text-slate-400">Parceiros</button>
+                        <div class="pl-3 space-y-1">
+                            <button onclick="filterBy('webplanet')"
+                                class="sidebar-item block text-slate-500 italic text-[10px]">Webplanet</button>
+                            <button onclick="filterBy('beatriz')"
+                                class="sidebar-item block text-slate-500 italic text-[10px]">Beatriz Amaral</button>
+                            <button onclick="filterBy('integrade')"
+                                class="sidebar-item block text-slate-500 italic text-[10px]">Integrade</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-slate-600 mb-3 text-[9px] uppercase tracking-widest">Hardware</p>
+                    <button onclick="filterBy('fisico')" class="sidebar-item block mb-2">Prod. Físicos</button>
+                </div>
+            </div>
+        </aside>
+
+        <main id="view-container" class="flex-grow p-8">
+        </main>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1, name: 'G3stor ERP', vendor: 'Webplanet', mainCat: 'digital', subCat: 'parceiro', desc: 'Sistema completo de gestão empresarial focado em automação de processos, emissão de notas e controle de estoque robusto.', price: 'Sob Consulta', img: `assets/images/logo-g3stor.webp`, imgDesc: "assets/images/G3STOR.webp", type: 'Partner', link: 'http://webplanet.com.br/g3stor-erp/'
+            },
+            {
+                id: 2, name: 'Zap3stor', vendor: 'Beatriz', mainCat: 'digital', subCat: 'parceiro', desc: 'Central de comunicação inteligente que unifica canais de chat e automatiza atendimento via WhatsApp.', price: 'Assinatura', img: `assets/images/LogoZap3stor.png`, imgDesc: "assets/images/mock-zap3stor.png", type: 'Partner', link: 'https://www.zap3stor.com.br/'
+            },
+            {
+                id: 3, name: 'Gerenciar', vendor: 'Tofepo', mainCat: 'digital', subCat: 'proprio', desc: 'Software nativo do laboratório. Combina gestão financeira e Pomodoro para foco total.', price: 'Free/Pro', img: `assets/images/gerenciar.png`, imgDesc: "assets/images/mock-gerenciar.png", type: 'Original', link: '#'
+            },
+            {
+                id: 4, name: 'IAM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Asset Management. Software de controle patrimonial especializado em Gestão de Ativos.', price: 'Sob Consulta', img: `assets/images/IAM.png`, imgDesc: "assets/images/IAM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 5, name: 'IGM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Geographic System. Software desenvolvido para automatizar a Gestão de Inventário de Ativo Fixo.', price: 'Sob Consulta', img: `assets/images/IGM.png`, imgDesc: "assets/images/IGM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 6, name: 'IFM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Financial Management. Software desenvolvido para uma Gestão Financeira eficiente.', price: 'Sob Consulta', img: `assets/images/IFM.png`, imgDesc: "assets/images/IFM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 7, name: 'CRM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Customer Relationship Management. Software voltado para a Gestão de Relacionamento com os Clientes.', price: 'Sob Consulta', img: `assets/images/CRM.png`, imgDesc: "assets/images/CRM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 8, name: 'IMI', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Mobile Inventory. Software desenvolvido para automatizar a Gestão de Inventário de ativo fixo.', price: 'Sob Consulta', img: `assets/images/IMI.png`, imgDesc: "assets/images/IMI.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 9, name: 'IPM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Property Management. Software desenvolvido para a Gestão de Propriedade de Imóveis.', price: 'Sob Consulta', img: `assets/images/IPM.png`, imgDesc: "assets/images/IPM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 10, name: 'IPM', vendor: 'Integrade', mainCat: 'digital', subCat: 'parceiro', desc: 'Integrade Property Management. Software desenvolvido para a Gestão de Propriedade de Imóveis.', price: 'Sob Consulta', img: `assets/images/IPM.png`, imgDesc: "assets/images/IPM.png", type: 'Partner', link: 'https://integrade.com.br/integrade-solutions/'
+            },
+            {
+                id: 11, name: 'Death Race', vendor: 'Beatriz', mainCat: 'digital', subCat: 'parceiro', category: 'jogos', desc: 'Death Race é um jogo de corrida com zumbis.', price: 'FREE', img: `assets/images/death-race.png`, imgDesc: "assets/images/death-race.png", type: 'Partner', link: 'https://beatrizamaral.itch.io/deathrace'
+            },
+        ];
+
+        let cart = [];
+        const partnerData = {
+            'webplanet': { name: 'Webplanet', img: 'assets/images/webplanet.webp' },
+            'beatriz': { name: 'Beatriz Amaral', img: 'assets/images/AvatarBia.png' },
+            'integrade': { name: 'Integrade', img: 'assets/images/integrade.png' }
+        };
+
+        function renderCatalog(filteredData = products, activePartner = null) {
+            const container = document.getElementById('view-container');
+
+            // Define qual imagem e nome mostrar no cabeçalho
+            const headerImg = activePartner ? activePartner.img : "";
+            const headerName = activePartner ? activePartner.name : "";
+            const headerColor = activePartner && activePartner.name !== 'Tofepo' ? "text-yellow-400" : "text-cyan-400";
+            const headerHTML = activePartner ? `
+                <div class="flex items-center gap-6 w-full md:w-auto mb-10">
+            <button onclick="renderCatalog()" class="flex-shrink-0 w-24 h-24">
+                <img src="${headerImg}" alt="${headerName}" class="w-full h-full object-contain" />
+            </button>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight uppercase text-white">
+                    <span class="${headerColor}">${headerName}</span>
+                </h1>
+                <div class="pixel-font text-[10px] text-slate-500 flex items-center mt-1 uppercase tracking-widest">
+                    ${activePartner ? `<span class="text-slate-700 mx-2">|</span> Filtrando: ${activePartner.name}` : ''}
+                </div>
+            </div>
+        </div>
+            ` : ``;
+
+
+            const imgTag = activePartner == "" ? `<img src="${headerImg}" alt="${headerName}" class="w-full h-full object-contain" />` : '';
+
+            container.innerHTML = `
+                ${headerHTML}
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    ${filteredData.map(p => `
+                        <div class="lab-card p-6 flex flex-col justify-between group cursor-pointer transition-all hover:border-purple-500" onclick="renderDetails(${p.id})">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="text-4xl">
+                                        <img style="width: 80px; height: 80px; object-fit: contain;" src="${p.img}" alt="${p.name}" />
+                                    </span>
+                                    <span class="text-[9px] font-bold px-2 py-1 uppercase tracking-tighter ${p.type === 'Original' ? 'badge-original' : 'badge-partner'}">
+                                        ${p.vendor}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg font-bold uppercase tracking-tight mb-2 text-white group-hover:text-purple-400 transition-colors">${p.name}</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${p.desc}</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center">
+                                <span class="pixel-font text-[10px] text-slate-500 uppercase tracking-widest">${p.mainCat}</span>
+                                <span class="text-xs font-bold text-green-400 font-mono">${p.price}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+    `;
+        }
+
+        function renderDetails(id) {
+            const p = products.find(prod => prod.id === id);
+            const container = document.getElementById('view-container');
+            container.innerHTML = `
+                <div class="max-w-4xl animate-in fade-in duration-500">
+                    <button onclick="renderCatalog()" class="text-[10px] text-slate-500 hover:text-white mb-8 uppercase tracking-widest flex items-center gap-2">
+                        <span class="text-lg">«</span> Voltar ao Catálogo
+                    </button>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 items-start">
+                        <div class="aspect-square bg-slate-900/50 border border-slate-800 flex items-center justify-center text-8xl shadow-inner lab-card">
+                            <img src="${p.imgDesc}" alt="${p.name}" /></span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold px-2 py-1 uppercase tracking-tighter ${p.type === 'Original' ? 'badge-original' : 'badge-partner'} mb-4 inline-block">
+                                ${p.vendor}
+                            </span>
+                            <h2 class="text-4xl font-bold mb-4 uppercase tracking-tighter text-white">${p.name}</h2>
+                            <p class="text-slate-400 leading-relaxed mb-8 text-sm">${p.desc}</p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button onclick="addToCart(${p.id})" class="btn-action w-full bg-purple-600 text-white font-bold py-3 uppercase text-xs tracking-widest">
+                                    Adicionar à Lista de Desejos
+                                </button>
+                                <a href="${p.link}" target="_blank" class="btn-action w-full border border-slate-700 text-slate-400 font-bold py-3 hover:border-slate-500 text-center uppercase text-xs tracking-widest">
+                                    Página Oficial do Produto
+                                </a>
+                                <div class="mt-12 p-6 border-t border-slate-800">
+                                    <button onclick="sendWhatsAppUnique('${p.name}')" class="btn-action w-full bg-green-700 hover:bg-green-600 text-white py-4 font-bold uppercase text-xs tracking-widest">
+                                        Solicitar Orçamento via WhatsApp
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0);
+        }
+
+        function showCart() {
+            const container = document.getElementById('view-container');
+            container.innerHTML = `
+                <div class="max-w-2xl">
+                    <h2 class="text-xl font-bold mb-8 uppercase text-purple-500 tracking-widest border-l-4 border-purple-500 pl-4">Itens Selecionados</h2>
+                    <div class="space-y-4">
+                        ${cart.length === 0 ? '<p class="text-slate-600 italic">Lista vazia. Explore o catálogo para adicionar itens.</p>' : ''}
+                        ${cart.map((item, index) => `
+                            <div class="flex justify-between items-center bg-slate-900/40 p-4 border border-slate-800">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-2xl"><img style="width: 80px; height: 80px; object-fit: contain;" src="${item.img}" alt="${item.name}" /></span>
+                                    <div>
+                                        <p class="font-bold uppercase text-xs text-white">${item.name}</p>
+                                        <p class="text-[9px] text-slate-500 uppercase italic">${item.vendor}</p>
+                                    </div>
+                                </div>
+                                <button onclick="removeFromCart(${index})" class="text-red-900 hover:text-red-500 font-bold text-[10px] uppercase">Remover</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${cart.length > 0 ? `
+                        <div class="mt-12 p-6 border-t border-slate-800">
+                            <button onclick="sendWhatsApp()" class="btn-action w-full bg-green-700 hover:bg-green-600 text-white py-4 font-bold uppercase text-xs tracking-widest">
+                                Solicitar Orçamento via WhatsApp
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function filterBy(criteria) {
+            let filtered;
+            let activePartner = null;
+
+            if (criteria === 'all') {
+                filtered = products;
+            } else if (criteria === 'digital' || criteria === 'fisico') {
+                filtered = products.filter(p => p.mainCat === criteria);
+            } else if (criteria === 'parceiro') {
+                filtered = products.filter(p => p.subCat === 'parceiro');
+            } else if (criteria === 'jogos') { // <--- Nova regra de filtro
+                filtered = products.filter(p => p.category === 'jogos');
+            } else {
+                // Filtro de empresa específica (webplanet, zap3stor, etc)
+                filtered = products.filter(p => p.vendor.toLowerCase() === criteria);
+                activePartner = partnerData[criteria];
+            }
+
+            renderCatalog(filtered, activePartner);
+        }
+
+        function sendWhatsApp() {
+            if (cart.length === 0) return;
+
+            const phoneNumber = "5511943264263"
+            let message = "Olá! Gostaria de solicitar um orçamento para os seguintes itens:%0A";
+
+            cart.forEach(item => {
+                message += `- ${item.name}%0A`;
+            });
+
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        function sendWhatsAppUnique(product) {
+            const phoneNumber = "5511943264263"
+            let message = "Olá! Gostaria de solicitar um orçamento para o seguinte item:%0A";
+
+            message += `- ${product}%0A`;
+
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!cart.some(item => item.id === id)) {
+                cart.push(product);
+                document.getElementById('cart-count').innerText = cart.length;
+                alert(`${product.name} adicionado à lista!`);
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            document.getElementById('cart-count').innerText = cart.length;
+            showCart();
+        }
+
+        renderCatalog();
+    </script>
+</body>
+
+</html>
